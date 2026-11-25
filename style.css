@@ -931,6 +931,13 @@ body.game::after{content:"";flex:0 0 14px;border-top:3px solid #fff;background:#
 .game .cherry-ball.on{border-color:#ffb23e;animation:blink 1.6s steps(2,start) infinite}
 .exercise.cherry #feedback{color:#b35f00;font-weight:800;word-break:keep-all}
 @media(prefers-reduced-motion:reduce){.game .cherry-ball.on{animation:none}}
+/* ひきざんの さくらんぼ (2026-11-24): 13 hangs 10 and the ball to fill; 10−9 = ? is written beside the cherry with a blue ball, as in the notebook. */
+.cherry-balls{position:relative}
+.cherry-ball.ten{font-size:.5em;width:1.86em;height:1.86em}
+.cherry-memo{position:absolute;left:calc(100% + .55em);top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:.2em;font-size:.62em;white-space:nowrap}
+.cherry-memo .cherry-ball{font-size:.97em;border-color:#7fb0d0;background:#f0f7fc;color:#2f6f99}
+.game .cherry-memo .cherry-ball{background:#0a1114;border-color:#5a8fb0;color:#9fd3ff}
+.cherry-memo .cherry-ball.on,.game .cherry-memo .cherry-ball.on{border-color:#ffb23e}
 /* ぼうかぞえ (ROADMAP 18): the scene above the answer; the sticks can be tapped. */
 .game .exercise.sticks .equation{flex-direction:column;width:100%;padding:4px 8px;gap:4px}
 .game .exercise.sticks #question{display:flex;flex-direction:column;align-items:center;width:100%;gap:4px}
