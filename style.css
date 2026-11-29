@@ -778,6 +778,9 @@ body.game::after{content:"";flex:0 0 14px;border-top:3px solid #fff;background:#
 #stampbook:has(.stamp-leaf) .collection-lead{display:none}
 @media(min-width:800px){.stamp-cover{grid-template-columns:repeat(3,1fr)}}
 .stamp-slot.got{position:relative}
+.stamp-slot[data-warp]{cursor:pointer}
+.stamp-slot.picked .stamp-inked{opacity:.45}
+.stamp-go{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;border-radius:999px;background:var(--sign-2);color:#fff;box-shadow:0 3px 0 var(--sign);font-size:18px;padding:8px 16px;white-space:nowrap}
 .stamp-times{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);padding:1px 9px;border-radius:99px;background:#b8860b;color:#fff;font-family:var(--num);font-size:14px;font-weight:900;line-height:1.4}
 .stamp-express{margin:16px 0 4px;padding:10px;border:3px solid #b8860b;border-radius:16px;background:linear-gradient(#fff8e1,#fffdf5)}
 .stamp-express.locked{border-style:dashed;border-color:#cfc3a0;background:#f6f3ea}
