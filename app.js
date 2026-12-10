@@ -618,3 +618,5 @@ if(window.visualViewport)window.visualViewport.addEventListener('resize',resizeM
 new ResizeObserver(resizeMap).observe($('map-wrap'));
 document.addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||document.querySelector('dialog[open]')||e.target.closest('#map,button,input,a'))return;if(e.key==='Enter'&&state.solved){e.preventDefault();$('next').click();}else if(/^\d$/.test(e.key)){e.preventDefault();key(e.key);}else if(e.key==='Backspace'){e.preventDefault();key('clear');}else if(e.key==='Enter'){e.preventDefault();key('submit');}});
 $('legend').innerHTML=R.lines.map(l=>`<span><i style="--line:${l.fill||l.color}${l.casing?`;box-shadow:0 0 0 1.5px ${l.casing}`:''}"></i>${l.name}</span>`).join('');centerMap();render();openWho();
+// オフライン対応（2026-12-10、もじ鉄・もじまちと同じ作り）：https か localhost のときだけ。sw.js が この版のファイルと写真・音を保存する
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js?v='+encodeURIComponent(document.querySelector('meta[name="app-version"]')?.content||'dev')).catch(()=>{});
