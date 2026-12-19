@@ -46,6 +46,10 @@ const TRAINS=[
  {id:'821',name:'821けい',reading:'あたらしい ふつう でんしゃ',kind:'ふつう',cars:3,front:'flat',body:'#eceeef',roof:'#9a9ea1',win:'#1d2329',doors:3,doorColor:'#d4262d',face:'#1b1d20',panto:[1],motor:'vvvf',vmax:120},
  {id:'ef510-300',name:'レッドサンダー',reading:'EF510がた 300ばんだい',kind:'かもつ',cars:5,loco:true,front:'flat',body:'#c3c7ca',skirt:'#20305e',skirtFrom:.78,stripe:{t:.76,h:.025,c:'#d4262d'},roof:'#8e9499',win:'#1f272c',louver:'#7d858b',mark:'thunder',panto:[0],motor:'loco',vmax:110},
  {id:'883',name:'ソニック',reading:'883けい',kind:'とっきゅう',cars:3,front:'round',body:'#2a40a8',roof:'#1f3184',win:'#141b2c',doors:1,doorsAtEnds:true,doorColor:'#2a40a8',panto:[1],motor:'vvvf',vmax:130},
+ {id:'817',name:'817けい',reading:'ながさきほんせんの でんしゃ',kind:'ふつう',cars:3,front:'flat',body:'#dadee0',roof:'#a3a9ad',win:'#22292d',bigWin:true,doors:2,doorColor:'#cfd3d5',face:'#1b1d20',panto:[1],motor:'vvvf',vmax:120}, // 817系（2026-12-19）：銀の 車体に 帯なし、まっ黒な 平たい 顔（821系と 同じ 顔の 描き方）。ドアは 片側 2つ、窓は 大きい 四角
+ {id:'885',name:'リレーかもめ',reading:'885けい',kind:'とっきゅう',cars:3,front:'thunder',cabLen:2,body:'#f3f4f2',roof:'#dcdfe0',win:'#1d2c4a',winW:.34,winPitch:.44,stripe:{t:.86,h:.02,c:'#24408a'},doors:2,doorBack:3.6,noRearDoor:true,doorsAtEnds:true,doorColor:'#eceeec',panto:[1],motor:'vvvf',vmax:130}, // 885系（2026-12-19、見る回で ゆかりさんの 横からの 写真）：白い 車体に、すその 上の 紺の 細い 線。窓は 青っぽい 小さい 四角が 1つずつ ならぶ。先頭の 車両は 運転台の うしろに 乗務員の ドア、窓 4つ、まんなかに ドア、うしろの はしに ドアは ない（noRearDoor）。ながく 下がる 鼻（683系8000番台の 型が いちばん 近かった）
+ {id:'787',name:'リレーかもめ',reading:'787けい',kind:'とっきゅう',cars:3,front:'slant',body:'#4c4f52',roof:'#3e4144',win:'#16191c',winW:.4,winPitch:.6,doors:1,doorsAtEnds:true,doorColor:'#4c4f52',panto:[1],motor:'vvvf',vmax:130}, // 787系（2026-12-19）：全身が 黒っぽい 灰色、帯なし。角ばった ななめの 顔、ライトは 下に 横に ならぶ。窓は 四角で 1つずつ 柱で 分かれる
+ {id:'n700s-kamome',name:'かもめ',reading:'N700S',kind:'しんかんせん',cars:3,front:'supreme',body:'#f7f8fa',roof:'#e3e7eb',stripe:[{t:.6,h:.014,c:'#c8102e'},{t:.6,h:0,c:'#c8102e'},{t:.7,h:.3,c:'#c8102e'}],noseLine:false,win:'#1d2329',doors:1,doorsAtEnds:true,doorColor:'#eef1f3',panto:[1],motor:'vvvf',track:'しんかんせん',vmax:260}, // N700S かもめ（2026-12-19）：白い 車体の 下が 赤（JR東海の N700S の 青い 帯は ない）。窓の 下に 細い 赤い 線。窓は 小さく 1つずつ
  {id:'7200',name:'7200けい',reading:'よさんせんの ふつう でんしゃ',kind:'ふつう',cars:2,front:'flat',body:'#c4c9cc',roof:'#9aa1a5',win:'#2a3236',stripe:[{t:.1,h:.04,c:'#d8282f'},{t:.62,h:.08,c:'#d8282f'},{t:.7,h:.025,c:'#5cb848'}],doors:2,doorColor:'#bcc1c4',mask:'#1d2023',panto:[1],motor:'vvvf',vmax:110}, // 121系を リニューアル（2016年〜）。銀の 車体に 赤と 緑の 帯、前は 黒い 顔（JR四国 7200系。最高速度は 公式では 未確認）
  {id:'anpantorokko',name:'アンパンマントロッコ',reading:'せとおおはし',kind:'かんこう',cars:2,front:'flat',body:'#2f6fc9',roof:'#e9eef2',win:'#2c3d4a',bigWin:true,open:[0],doors:1,doorsAtEnds:true,doorColor:'#2a65b8',wrap:'torokko',diesel:true,vmax:95}, // 先頭は まどの ない トロッコ車両（キクハ32-502）、2両目は 座席の 車両（キロ185-26）。青い 車体に 虹（キャラクターの 絵は かかない。最高速度は 未確認）
  {id:'e7',name:'E7けい',reading:'かがやき',kind:'しんかんせん',cars:3,front:'nose',body:'#ddd5c6',roof:'#2f6fc2',stripe:[{t:.68,h:.02,c:'#2f6fc2'},{t:.6,h:.05,c:'#a8692c'}],swoop:'#a8692c',win:'#5a5d60',doors:1,doorsAtEnds:true,doorColor:'#d6cdbd',panto:[1],motor:'vvvf',track:'しんかんせん',vmax:260},
@@ -265,7 +269,7 @@ function shinCar(c,t,i,x,yRail,h,L,o){
   else if(t.front==='supreme'){const [thick,thin,skirt]=t.stripe;c.fillStyle=skirt.c;c.fillRect(x,y+bodyH*skirt.t,L,bodyH*skirt.h);c.fillStyle=thick.c;c.beginPath();c.moveTo(x,y+bodyH*thick.t);c.lineTo(x+sl,y+bodyH*thick.t);c.lineTo(x+sl-bodyH*.12,y+bodyH*(thick.t+thick.h));c.lineTo(x,y+bodyH*(thick.t+thick.h));c.fill();c.fillRect(x,y+bodyH*thin.t,sl-bodyH*.2,bodyH*thin.h);} // N700S：太い帯の 前は ななめ、下の 灰色は 鼻先まで
   else for(const st of [].concat(t.stripe||[])){c.fillStyle=st.c;c.fillRect(x,y+bodyH*st.t,sl,bodyH*st.h);}
   if(t.wrap)WRAP[t.wrap](c,i,x,y,sl,bodyH,isFront,t);
-  if(isFront&&t.front==='supreme'){c.fillStyle=t.stripe[0].c;c.beginPath();c.moveTo(...P(.44,.605));c.quadraticCurveTo(...P(.66,.55),...P(.88,.52));c.quadraticCurveTo(...P(.97,.512),...P(1.03,.61));c.lineTo(...P(1.03,.66));c.lineTo(...P(.9,.66));c.lineTo(...P(.86,.575));c.quadraticCurveTo(...P(.66,.6),...P(.44,.605));c.closePath();c.fill();} // N700S：鼻の 青い線。前で とがり、うしろは 帯に しっかり つながる（とちゅうで 細く なりすぎない。2026-10-06 ゆかりさん）
+  if(isFront&&t.front==='supreme'&&t.noseLine!==false){c.fillStyle=t.stripe[0].c;c.beginPath();c.moveTo(...P(.44,.605));c.quadraticCurveTo(...P(.66,.55),...P(.88,.52));c.quadraticCurveTo(...P(.97,.512),...P(1.03,.61));c.lineTo(...P(1.03,.66));c.lineTo(...P(.9,.66));c.lineTo(...P(.86,.575));c.quadraticCurveTo(...P(.66,.6),...P(.44,.605));c.closePath();c.fill();} // N700S：鼻の 青い線。前で とがり、うしろは 帯に しっかり つながる（とちゅうで 細く なりすぎない。2026-10-06 ゆかりさん）
   if(isFront&&t.face){const B=u=>{const v=1-u,a=v*v*v,b=3*v*v*u,d=3*v*u*u,e=u*u*u;return [a*(x+L-nl)+b*(x+L-nl*.55)+d*(x+L-nl*.22)+e*(x+L-bodyH*.22),a*y+b*y+d*(y+bodyH*.3)+e*(y+bodyH*.52)];},line=(u0,u1,dy)=>{c.beginPath();for(let k=0;k<=20;k++){const [px,py]=B(u0+(u1-u0)*k/20);k?c.lineTo(px,py+dy):c.moveTo(px,py+dy);}};c.strokeStyle=t.face;c.lineWidth=bodyH*.17;line(.42,1,0);c.quadraticCurveTo(x+L-bodyH*.05,y+bodyH*.57,x+L-bodyH*.02,y+bodyH*.66);c.stroke();c.strokeStyle='#ffffffd9';c.lineWidth=bodyH*.014;for(const dy of [.035,.055]){line(.84,1,bodyH*dy);c.stroke();}c.fillStyle=t.body;c.fillRect(x+L-nl-bodyH*1.5,y+bodyH*(t.stripe[0].t-.01),nl*.02+bodyH*1.5,bodyH*(t.stripe[0].h+.02));c.fillStyle=t.face;for(let k=0;k<3;k++)c.fillRect(x+L-nl-bodyH*(.62+k*.32),y+bodyH*.52,bodyH*.18,bodyH*.08);} // East i：鼻の 上の ふちに そって あかい 帯（先に 白い 線）。よこは ドアの うしろに あかい 四角が 3つ、その うしろから あかい 線
   if(isFront&&t.swoop){const st=t.stripe[1];c.strokeStyle=t.swoop;c.lineWidth=bodyH*st.h;c.beginPath();c.moveTo(x+sl-2,y+bodyH*(st.t+st.h/2));c.bezierCurveTo(...P(.75,st.t+st.h/2),...P(.45,.78),...P(.2,.68));c.stroke();} // 800系：すその 赤い線は 鼻で 上へ はねあがる（つばめの とぶ すじ。ゆかりさんが見せてくれた側面図、2026-10-13）
   if(isFront&&t.front==='nose'){c.fillStyle=t.roof;c.beginPath();c.moveTo(x+L-nl-2,y-2);c.lineTo(x+L+4,y-2);c.lineTo(x+L+4,y+bodyH*.74);c.quadraticCurveTo(x+L-nl*.3,y+bodyH*.52,x+L-nl-2,y+bodyH*.16);c.closePath();c.fill();} // 500系：屋根の 青が 鼻の 上がわを 鼻先まで ながれる
@@ -322,7 +326,7 @@ function drawCar(c,t,i,x,yRail,h,L,o){
   c.fillStyle=t.roof;c.fillRect(x,y,L,bodyH*.07);
   const doors=[],dw=bodyH*.3;
   if(!isLoco&&t.doors){
-    if(t.doorsAtEnds){const inset=bodyH*(t.doorInset||.55);doors.push(x+inset);if(t.doors>1||!isFront)doors.push(x+L-inset-(isFront?bodyH*(t.doorBack||.5):0));} // doorBack：先頭の 車両の ドアを 運転台から はなす（Aシート、2026-11-07）
+    if(t.doorsAtEnds){const inset=bodyH*(t.doorInset||.55);if(!(isFront&&t.noRearDoor))doors.push(x+inset);if(t.doors>1||!isFront)doors.push(x+L-inset-(isFront?bodyH*(t.doorBack||.5):0));} // doorBack：先頭の 車両の ドアを 運転台から はなす（Aシート、2026-11-07）
     else for(let k=0;k<t.doors;k++)doors.push(x+L*(k+.5)/t.doors-(isFront?bodyH*.12:0));
   }
   const wy=y+bodyH*(t.tallWin?.16:.2),wh=bodyH*(t.bigWin||t.tallWin?.36:.3);
@@ -330,9 +334,10 @@ function drawCar(c,t,i,x,yRail,h,L,o){
   else{
     const edges=[x+bodyH*.3,...doors.flatMap(d=>[d-dw/2-bodyH*.12,d+dw/2+bodyH*.12]),x+L-(isFront?bodyH*(t.cabLen||.7):bodyH*.3)].sort((a,b)=>a-b);
     for(let k=0;k+1<edges.length;k+=2){const a=edges[k],b=edges[k+1];if(b-a<bodyH*.3)continue;
-      const n=Math.max(1,Math.round((b-a)/(bodyH*(t.bigWin?.9:.62)))),gw=(b-a)/n;
-      for(let j=0;j<n;j++){c.fillStyle=t.win;c.fillRect(a+j*gw+bodyH*.04,wy,gw-bodyH*.08,wh);c.fillStyle='#ffffff22';c.fillRect(a+j*gw+bodyH*.04,wy,gw-bodyH*.08,wh*.25);}}
+      const n=Math.max(1,Math.round((b-a)/(bodyH*(t.winPitch||(t.bigWin?.9:.62))))),gw=(b-a)/n,ww=t.winW?bodyH*t.winW:gw-bodyH*.08; // winPitch・winW：小さい 窓が 間を あけて ならぶ（885系、2026-12-19）
+      for(let j=0;j<n;j++){c.fillStyle=t.win;c.fillRect(a+j*gw+(gw-ww)/2,wy,ww,wh);c.fillStyle='#ffffff22';c.fillRect(a+j*gw+(gw-ww)/2,wy,ww,wh*.25);}}
   }
+  if(isFront&&t.cabBand){const [c0,c1]=t.cabBand.at;c.fillStyle=t.cabBand.c;c.fillRect(x+L-bodyH*c0,wy-bodyH*.04,bodyH*(c0-c1),wh+bodyH*.08);} // 885系：運転台の うしろの 窓の まわりが 黒い（2026-12-19）
   if(t.open&&t.open.includes(i)){c.strokeStyle='#e9eef2';c.lineWidth=Math.max(1.5,bodyH*.03);for(const k of [.45,.78]){c.beginPath();c.moveTo(x+bodyH*.3,wy+wh*k);c.lineTo(x+L-(isFront?bodyH*.7:bodyH*.3),wy+wh*k);c.stroke();}} // トロッコ：まどの ない 車両の 手すり
   for(const d of doors){
     if(t.sidePanel){c.fillStyle=t.sidePanel;for(const f of [-1,1])c.fillRect(f<0?d-dw/2-bodyH*.36:d+dw/2+bodyH*.06,y+bodyH*.18,bodyH*.3,bodyH*.4);} // 323系：ドアの 両横の オレンジの 四角
@@ -529,7 +534,7 @@ function say(text,then){const id=++sayId;if(!soundOn||!('speechSynthesis' in roo
 
 /* ---------- はしる ---------- */
 const BASE=220,PASS_GAP=45,VMAX=25,ACC=5,BRK=5,STOP_OK=6; // m, m/s, m/s²。停止位置の手前 STOP_OK m 以内で とうちゃく
-/* のぞみ（2026-10-12）・みずほ（九州新幹線、`express`、2026-10-14）・シティライナー（山陽本線、2026-10-31。新幹線でない線では「かいそく シティライナー」と読む）・新快速（JR神戸線、2026-11-13。「しんかいそく」と読む）・らくラクやまと（大和路線、2026-11-14。特急なので「とっきゅう らくラクやまと」と読む）：とばす駅 1つにつき PASS_GAP m 長く走り（9駅とばす 名古屋→新横浜で 約30秒）、とちゅうの駅は 短いホームを「つうか」する */
+/* のぞみ（2026-10-12）・みずほ（九州新幹線、`express`、2026-10-14）・シティライナー（山陽本線、2026-10-31。新幹線でない線では「かいそく シティライナー」と読む）・新快速（JR神戸線、2026-11-13。「しんかいそく」と読む）・らくラクやまと（大和路線、2026-11-14。特急なので「とっきゅう らくラクやまと」と読む）・リレーかもめ（鹿児島本線・長崎本線・佐世保線、2026-12-19。特急。鳥栖・江北で 次の路線へ 乗りついで 走る）：とばす駅 1つにつき PASS_GAP m 長く走り（9駅とばす 名古屋→新横浜で 約30秒）、とちゅうの駅は 短いホームを「つうか」する */
 let END=BASE;const passAt=i=>{const long=trip.seikanAt>=0?SEIKAN_LONG:0;return 43+(END-long-128)*(i+.5)/trip.nozomi.length+(long&&i>=trip.seikanAt?long:0);}; // 青函トンネルの区間だけ SEIKAN_LONG m 長い
 let cur=null,trip=null,phase='closed',s=0,v=0,notch=0,auto=false,doorT=1,doorTarget=1,up=0,bat=75,batWay='',lastJoint=0,lastChuff=0,near=false,tenkiTalk=false,smoke=[],raf=0,lastT=0,timers=[];
 let cv,ctx,W=0,H=0;
@@ -560,12 +565,12 @@ function resetRun(){
   up=chargeAt()===0&&cur.battery?1:0;bat=chargeAt()===0?90:75;batWay=null;$('drive-battery').hidden=!cur.battery;
   phase='ready';s=0;v=0;notch=0;auto=false;doorT=1;doorTarget=1;lastJoint=0;lastChuff=0;near=false;tenkiTalk=false;smoke=[];
   $('drive-console').hidden=false;$('drive-arrive').hidden=true;$('drive-door').hidden=false;$('drive-door').disabled=false;$('drive-change').hidden=false;$('drive-skip').hidden=false;
-  notchUI(false);setMsg('ドアを しめて しゅっぱつ しよう！');$('drive-led').textContent=`${trip.nozomi?trip.line.express+' ':''}${trip.to.reading} ゆき`;$('drive-kind').textContent=trip.nozomi&&!trip.line.track?(trip.line.express==='新快速'?'しんかいそく':trip.line.express==='らくラクやまと'?'とっきゅう':'かいそく'):cur.kind;
+  notchUI(false);setMsg('ドアを しめて しゅっぱつ しよう！');$('drive-led').textContent=`${trip.nozomi?trip.line.express+' ':''}${trip.to.reading} ゆき`;$('drive-kind').textContent=trip.nozomi&&!trip.line.track?(trip.line.express==='新快速'?'しんかいそく':['らくラクやまと','リレーかもめ'].includes(trip.line.express)?'とっきゅう':'かいそく'):cur.kind;
   document.querySelector('#drive .n-brake').classList.remove('hint');
 }
 function start(id){
   cur=rideable(byId[id])?byId[id]:byId[trip.line.freight?'ef210':STARTERS[track()]||STARTER];showScreen('run');resize();resetRun();makeMotor(cur);rainStart();
-  say(trip.nozomi?`この でんしゃは、${trip.line.track?trip.line.express+'ごう':trip.line.express==='新快速'?'しんかいそく':trip.line.express==='らくラクやまと'?'とっきゅう らくラクやまと':'かいそく '+trip.line.express}、${spoken(trip.to)} ゆき です。${trip.nozomi.length?'とちゅうの えきには とまりません。':''}`:`この でんしゃは、${spoken(trip.to)} ゆき です。`); // のぞみは 本物どおり「のぞみ号」と 区切る（「のぞみ こくら」が 駅名に 聞こえないように。2026-10-12 ゆかりさん）
+  say(trip.nozomi?`この でんしゃは、${trip.line.track?trip.line.express+'ごう':trip.line.express==='新快速'?'しんかいそく':['らくラクやまと','リレーかもめ'].includes(trip.line.express)?'とっきゅう '+trip.line.express:'かいそく '+trip.line.express}、${spoken(trip.to)} ゆき です。${trip.nozomi.length?'とちゅうの えきには とまりません。':''}`:`この でんしゃは、${spoken(trip.to)} ゆき です。`); // のぞみは 本物どおり「のぞみ号」と 区切る（「のぞみ こくら」が 駅名に 聞こえないように。2026-10-12 ゆかりさん）
   if(!raf){lastT=performance.now();raf=requestAnimationFrame(tick);}
 }
 function arrive(kind){
@@ -624,8 +629,8 @@ function tick(now){
 }
 
 /* ---------- けしき（東へ すすむと 左。線路の山がわから見る）。広島・防府〜新山口・福山・倉敷〜岡山〜備前西市・博多〜福間・水巻〜小倉の街なか、内陸と岡山〜児島・福間〜水巻の山あい（上の町〜児島は海ぞい）、それ以外は瀬戸内の海ぞい。岡山〜姫路〜大阪（2026-11-06）は、上道〜有年が山あい、朝霧〜須磨が海ぞい（明石海峡）、ほかは街なか ----------。大和路線（2026-11-14）は、天王寺〜柏原が街なか、柏原〜王寺が山あい（大和川の谷） */
-const TOWN=new Set(['新下関','幡生','下関','門司','小森江','門司港','新井口','西広島','横川','新白島','広島','天神川','向洋','海田市','三滝','安芸長束','下祇園','矢賀','防府','大道','四辻','新山口','東福山','福山','倉敷','中庄','庭瀬','北長瀬','岡山','大元','備前西市','博多','吉塚','箱崎','千早','香椎','和白','九産大前','福工大前','新宮中央','ししぶ','古賀','千鳥','福間','水巻','折尾','陣原','黒崎','八幡','スペースワールド','枝光','戸畑','九州工大前','西小倉','小倉','上野','大宮','香西','高松','大津京','山科','京都','西大路','桂川','向日町','長岡京','高槻','摂津富田','JR総持寺','茨木','千里丘','岸辺','吹田','東淀川','新大阪','大阪','福島（大阪）','野田','西九条','弁天町','大正','芦原橋','今宮','新今宮','天王寺','寺田町','桃谷','鶴橋','玉造','森ノ宮','大阪城公園','京橋','桜ノ宮','天満','安治川口','ユニバーサルシティ','桜島','西川原','高島','東岡山','相生','竜野','網干','はりま勝原','英賀保','手柄山平和公園','姫路','東姫路','御着','ひめじ別所','曽根','宝殿','加古川','東加古川','土山','魚住','大久保','西明石','明石','須磨海浜公園','鷹取','新長田','兵庫','神戸','元町','三ノ宮','灘','摩耶','六甲道','住吉','摂津本山','甲南山手','芦屋','さくら夙川','西宮','甲子園口','立花','尼崎','塚本','東部市場前','平野','加美','久宝寺','八尾','志紀','柏原','東京','有楽町','新橋','浜松町','田町','高輪ゲートウェイ','品川','大崎','五反田','目黒','恵比寿','渋谷','原宿','代々木','新宿','新大久保','高田馬場','目白','池袋','大塚','巣鴨','駒込','田端','西日暮里','日暮里','鶯谷','御徒町','秋葉原','神田']);
-const INLAND=new Set(['嘉川','本由良','厚東','宇部','小野田','安芸中野','中野東','瀬野','八本松','寺家','西条','西高屋','白市','入野','河内','本郷','妹尾','備中箕島','早島','久々原','茶屋町','植松','木見','東福間','東郷','赤間','教育大前','海老津','遠賀川','八十場','鴨川','讃岐府中','国分','端岡','鬼無','新疋田','近江塩津','山崎','島本','上道','瀬戸','万富','熊山','和気','吉永','三石','上郡','有年','高井田','河内堅上','三郷','王寺']);
+const TOWN=new Set(['竹下','笹原','南福岡','春日','大野城','水城','都府楼南','二日市','長崎','新鳥栖','新下関','幡生','下関','門司','小森江','門司港','新井口','西広島','横川','新白島','広島','天神川','向洋','海田市','三滝','安芸長束','下祇園','矢賀','防府','大道','四辻','新山口','東福山','福山','倉敷','中庄','庭瀬','北長瀬','岡山','大元','備前西市','博多','吉塚','箱崎','千早','香椎','和白','九産大前','福工大前','新宮中央','ししぶ','古賀','千鳥','福間','水巻','折尾','陣原','黒崎','八幡','スペースワールド','枝光','戸畑','九州工大前','西小倉','小倉','上野','大宮','香西','高松','大津京','山科','京都','西大路','桂川','向日町','長岡京','高槻','摂津富田','JR総持寺','茨木','千里丘','岸辺','吹田','東淀川','新大阪','大阪','福島（大阪）','野田','西九条','弁天町','大正','芦原橋','今宮','新今宮','天王寺','寺田町','桃谷','鶴橋','玉造','森ノ宮','大阪城公園','京橋','桜ノ宮','天満','安治川口','ユニバーサルシティ','桜島','西川原','高島','東岡山','相生','竜野','網干','はりま勝原','英賀保','手柄山平和公園','姫路','東姫路','御着','ひめじ別所','曽根','宝殿','加古川','東加古川','土山','魚住','大久保','西明石','明石','須磨海浜公園','鷹取','新長田','兵庫','神戸','元町','三ノ宮','灘','摩耶','六甲道','住吉','摂津本山','甲南山手','芦屋','さくら夙川','西宮','甲子園口','立花','尼崎','塚本','東部市場前','平野','加美','久宝寺','八尾','志紀','柏原','東京','有楽町','新橋','浜松町','田町','高輪ゲートウェイ','品川','大崎','五反田','目黒','恵比寿','渋谷','原宿','代々木','新宿','新大久保','高田馬場','目白','池袋','大塚','巣鴨','駒込','田端','西日暮里','日暮里','鶯谷','御徒町','秋葉原','神田']);
+const INLAND=new Set(['嘉川','本由良','厚東','宇部','小野田','安芸中野','中野東','瀬野','八本松','寺家','西条','西高屋','白市','入野','河内','本郷','妹尾','備中箕島','早島','久々原','茶屋町','植松','木見','東福間','東郷','赤間','教育大前','海老津','遠賀川','八十場','鴨川','讃岐府中','国分','端岡','鬼無','新疋田','近江塩津','山崎','島本','上道','瀬戸','万富','熊山','和気','吉永','三石','上郡','有年','高井田','河内堅上','三郷','王寺','天拝山','原田','けやき台','基山','弥生が丘','田代','鳥栖','肥前麓','中原','吉野ヶ里公園','神埼','伊賀屋','佐賀','鍋島','久保田','牛津','江北','大町（佐賀）','北方','高橋','武雄温泉','嬉野温泉']);   // 博多〜長崎（2026-12-19）：博多のまわりと長崎は街なか、大村湾ぞい（新大村・諫早）は海ぞい、新鳥栖は今までどおり街なか、ほかは山あい（佐賀平野の田んぼの景色はないので山あいで代わり）
 const SHORE=new Set(['糸魚川']);   // 山あいの路線でも、日本海のすぐそばの駅はスタンプを海の模様に（北陸新幹線、2026-10-20）
 /* 東海道新幹線の車窓（2026-10-05）：本物で富士山が見える 三島〜新富士・新横浜〜小田原は 富士山、浜名湖が見える 浜松〜豊橋は 湖。どちらも トンネルなし、かべは ひくい（JR東海ツアーズ 東海道新幹線の座席） */
 /* 青函トンネル（2026-10-15）：奥津軽いまべつ〜木古内は、ほとんどトンネルの中。運転は SEIKAN_LONG m だけ長い。
