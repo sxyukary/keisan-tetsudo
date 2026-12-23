@@ -824,14 +824,23 @@ function thumb(canvas,t,locked){
   if(locked){c.globalCompositeOperation='source-atop';c.fillStyle='#3f5057';c.fillRect(0,0,w,yRail);c.globalCompositeOperation='source-over';c.fillStyle='#fff';c.font='900 26px system-ui';c.textAlign='center';c.fillText('？',w*.55,yRail-h*.45);}
 }
 function choose(){
-  stopMotor();phase='ready';showScreen('choose');const g=$('drive-grid');g.innerHTML='';
+  stopMotor();phase='ready';showScreen('choose');const g=$('drive-grid');g.innerHTML='';g.style.setProperty('--line',trip.line.color);
   // Only the trains for this track (2026-10-18, ゆかりさん's 1+3): the ones the child has first, then the ones still to come; the rest are in the card book.
-  for(const t of TRAINS.filter(rideable).sort((a,b)=>trip.owned.includes(b.id)-trip.owned.includes(a.id))){
-    const have=trip.owned.includes(t.id),card=trip.cards.find(c=>c.id===t.id),b=document.createElement('button');
-    b.className='drive-train '+(have?'ok':'locked')+(t.id===cur.id?' current':'');b.disabled=!have;b.dataset.train=t.id;
-    b.innerHTML=`<canvas aria-hidden="true"></canvas><span class="drive-train-body"><small>${have?esc(t.reading):'？？？'}</small><b>${have?esc(t.name):'？？？？'}</b><span>${have?(t.id===cur.id?'いま えらんでいる でんしゃ':'▶ これで はしる'):card&&card.first&&card.first!==true?`${esc(root.RailRoutes?.lines.find(l=>l.id===card.first)?.name||'')}を かいつうすると のれるよ`:`${esc(card?root.RailRoutes?.stations[card.station]?.name||card.station:'')}えきで のれるように なるよ`}</span></span>`;
-    b.onclick=()=>{trip.onTrain(t.id);start(t.id);};g.appendChild(b);requestAnimationFrame(()=>thumb(b.querySelector('canvas'),t,!have));
-  }
+  // ここを はしる でんしゃ (2026-12-23, ゆかりさん's A): the trains that run on this very section come first, the ones that used to with a むかし tag; the others stay a tap away (runs.js).
+  const have=t=>trip.owned.includes(t.id),path=[trip.from,...(trip.nozomi||[]),trip.to].map(s=>s.id),here=root.RailRuns?.here(trip.line,path,new Date().toLocaleDateString('sv'))||{},KINDS=['ふつう','かいそく','しんかんせん','とっきゅう','かんこう','かもつ'],
+    all=TRAINS.filter(rideable).sort((a,b)=>have(b)-have(a)),near=all.filter(t=>t.id in here).sort((a,b)=>have(b)-have(a)||here[a.id]-here[b.id]||KINDS.indexOf(a.kind)-KINDS.indexOf(b.kind)),far=all.filter(t=>!(t.id in here));
+  const grid=list=>{const d=document.createElement('div');d.className='drive-grid';for(const t of list)d.appendChild(trainButton(t,have(t),here[t.id]));return d;},draw=d=>requestAnimationFrame(()=>d.querySelectorAll('.drive-train').forEach(b=>thumb(b.querySelector('canvas'),byId[b.dataset.train],b.disabled)));
+  if(!near.length){const d=grid(far);g.appendChild(d);draw(d);return;}
+  const h=document.createElement('h3');h.className='drive-here';h.textContent='ここを はしる でんしゃ';const top=grid(near);top.classList.add('near');g.append(h,top);draw(top);
+  if(!far.length)return;
+  const more=document.createElement('button'),rest=grid(far);more.id='drive-others';more.type='button';rest.hidden=true;const label=()=>{more.textContent=`ほかの でんしゃ ${rest.hidden?'▼':'▲'}`;more.setAttribute('aria-expanded',String(!rest.hidden));};
+  more.onclick=()=>{rest.hidden=!rest.hidden;label();if(!rest.hidden)draw(rest);};label();g.append(more,rest);
+}
+function trainButton(t,have,old){
+  const card=trip.cards.find(c=>c.id===t.id),b=document.createElement('button');
+  b.className='drive-train '+(have?'ok':'locked')+(t.id===cur.id?' current':'');b.disabled=!have;b.dataset.train=t.id;
+  b.innerHTML=`<canvas aria-hidden="true"></canvas>${old?'<i class="drive-old">むかし</i>':''}<span class="drive-train-body"><small>${have?esc(t.reading):'？？？'}</small><b>${have?esc(t.name):'？？？？'}</b><span>${have?(t.id===cur.id?'いま えらんでいる でんしゃ':'▶ これで はしる'):card&&card.first&&card.first!==true?`${esc(root.RailRoutes?.lines.find(l=>l.id===card.first)?.name||'')}を かいつうすると のれるよ`:`${esc(card?root.RailRoutes?.stations[card.station]?.name||card.station:'')}えきで のれるように なるよ`}</span></span>`;
+  b.onclick=()=>{trip.onTrain(t.id);start(t.id);};return b;
 }
 
 let wired=false;
