@@ -1,6 +1,6 @@
 // コンテナを つむ（ROADMAP 19、2026-11-20）：おてほんと おなじ かたちに、3×3 の台へ コンテナを3段まで つむ。試作（アプリのフォルダ外の tsumiki-shisaku）から。
 // 貨物駅への よりみち（ROADMAP 17）で n 問（app.js の TSUMIKI_N）。90°回した形も正解。減点・時間制限なし。
-// 形は 毎回 作る（2026-11-20 ゆかりさん「B」）。さっくんは こういう問題が 苦手そうなので、**とけた数（記録の tsumiki）で だんだん むずかしく**（STAGES）。どの形も、ほかの山を 全部 つんだあとでも ますが かくれずに タップできるものだけ（visible）。前の形と同じ・回すと同じ形は 続けて出さない。
+// 形は 毎回 作る（2026-11-20 ゆかりさん「B」）。子どもは こういう問題が 苦手そうなので、**とけた数（記録の tsumiki）で だんだん むずかしく**（STAGES）。どの形も、ほかの山を 全部 つんだあとでも ますが かくれずに タップできるものだけ（visible）。前の形と同じ・回すと同じ形は 続けて出さない。
 // コンテナは 4面とも同じ（とびらを描くと 向きまで そろえたくなるので 描かない）。色は JRFレッド（JR貨物の 12ft コンテナの 赤紫）と、試作の 水色（ゆかりさんが 本物っぽいと えらんだ）。
 (function(root){
 'use strict';
@@ -59,11 +59,12 @@ function make(stage,random=Math.random,avoid=[]){const t=STAGES[stage];for(let t
   return {"1,1":"w","2,1":"w"};}
 function done(){return !$('tsumiki-done').hidden;}
 
+let winning=0; // できてから「できた！」までの 少しの間。そのあいだに 形が かわったら やめる
 function tap(key){if(done())return;const cur=play[key]||'';
  if(tool==='x'){if(!cur)return;play[key]=cur.slice(0,-1);if(!play[key])delete play[key];}
  else{if(cur.length>=MAXH)return;play[key]=cur+tool;}
- if(same(play,goalNow))setTimeout(win,350);}
-function win(){if(!o||done())return;o.good?.();o.solved?.();const end=step+1>=o.n;$('tsumiki-next').textContent=end?`${o.to.name}へ しゅっぱつ →`:'つぎの かたち →';$('tsumiki-done').hidden=false;$('tsumiki-next').focus();o.say?.(end?'できた！ しゅっぱつ しよう！':'できた！');}
+ clearTimeout(winning);if(same(play,goalNow))winning=setTimeout(win,350);}
+function win(){if(!o||done()||!same(play,goalNow))return;o.good?.();o.solved?.();const end=step+1>=o.n;$('tsumiki-next').textContent=end?`${o.to.name}へ しゅっぱつ →`:'つぎの かたち →';$('tsumiki-done').hidden=false;$('tsumiki-next').focus();o.say?.(end?'できた！ しゅっぱつ しよう！':'できた！');}
 
 function bind(name,editable){const v=views[name];let st=null;
  v.cv.addEventListener('pointerdown',e=>{v.cv.setPointerCapture(e.pointerId);st={x:e.clientX,y:e.clientY,yaw:v.yaw,drag:false};});
@@ -76,14 +77,14 @@ let wired=false;
 function wire(){if(wired)return;wired=true;views.model=view('tsumiki-model');views.play=view('tsumiki-play');bind('model',false);bind('play',true);
  $('tsumiki').querySelectorAll('[data-turn]').forEach(b=>b.onclick=()=>{const [n,d]=b.dataset.turn.split(',');views[n].goal+=Number(d)*Math.PI/2;});
  $('tsumiki').querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{tool=b.dataset.tool;$('tsumiki').querySelectorAll('[data-tool]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b);});});
- $('tsumiki-clear').onclick=()=>{if(!done())play={};};
+ $('tsumiki-clear').onclick=()=>{if(!done()){clearTimeout(winning);play={};}};
  $('tsumiki-next').onclick=()=>{if(!o)return;step++;if(step>=o.n){const f=o.onDone;close();f?.();return;}start();};
  $('tsumiki-close').onclick=()=>close();
  $('tsumiki').addEventListener('cancel',e=>{e.preventDefault();close();});}
 
-function start(){const st=Math.min(STAGES.length-1,Math.max(0,o.stage?o.stage():stageOf(o.count?.()||0)));goalNow=make(st,Math.random,recent);recent=[goalNow,...recent].slice(0,4);play={};$('tsumiki-done').hidden=true;$('tsumiki-lv').textContent=`${step+1} / ${o.n}`;for(const v of Object.values(views))v.yaw=v.goal=YAW;if(STAGES[st].turn)views.play.yaw=views.play.goal=YAW+(1+Math.floor(Math.random()*3))*Math.PI/2;}
+function start(){clearTimeout(winning);const st=Math.min(STAGES.length-1,Math.max(0,o.stage?o.stage():stageOf(o.count?.()||0)));goalNow=make(st,Math.random,recent);recent=[goalNow,...recent].slice(0,4);play={};$('tsumiki-done').hidden=true;$('tsumiki-lv').textContent=`${step+1} / ${o.n}`;for(const v of Object.values(views))v.yaw=v.goal=YAW;if(STAGES[st].turn)views.play.yaw=views.play.goal=YAW+(1+Math.floor(Math.random()*3))*Math.PI/2;}
 function loop(){for(const name in views){const v=views[name];v.yaw+=(v.goal-v.yaw)*0.2;if(Math.abs(v.goal-v.yaw)<0.001)v.yaw=v.goal;size(v);draw(v,name==='model'?goalNow:play);}raf=requestAnimationFrame(loop);}
-function close(){o=null;cancelAnimationFrame(raf);if($('tsumiki').open)$('tsumiki').close();}
+function close(){o=null;clearTimeout(winning);cancelAnimationFrame(raf);if($('tsumiki').open)$('tsumiki').close();}
 
 // o = {n, to:駅, say, good, count:とけた数, stage:だんかい（0から。おうちの方へで決めたとき）, solved:1問とけたとき, onDone}。onDone は n 問 できて「しゅっぱつ」を押したときだけ
 function open(opts){wire();o=opts;step=0;tool='w';$('tsumiki').querySelectorAll('[data-tool]').forEach(x=>{x.classList.toggle('on',x.dataset.tool==='w');x.setAttribute('aria-pressed',x.dataset.tool==='w');});$('tsumiki-to').textContent=`${opts.to.name}へ はこぶ コンテナ`;start();if(!$('tsumiki').open)$('tsumiki').showModal();cancelAnimationFrame(raf);loop();opts.say?.('おてほんと おなじに、コンテナを つもう。');}

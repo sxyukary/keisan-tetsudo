@@ -603,6 +603,14 @@ body.game::after{content:"";flex:0 0 14px;border-top:3px solid #fff;background:#
 .drive-battery.charging{border-color:#5cc93a}
 .drive-led span{font-size:11px;color:#8fd48f;letter-spacing:.06em;border:1px solid #8fd48f66;padding:2px 6px;border-radius:4px;white-space:nowrap}
 .drive-led b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.drive-pref{position:absolute;left:10px;top:58px;display:flex;align-items:center;gap:6px;max-width:calc(100% - 20px);padding:4px 10px 4px 6px;border-radius:12px;background:#fffdf6;border:3px solid var(--pc,#2f7fb8);color:var(--pc,#2f7fb8);font-weight:900;font-size:clamp(15px,1.9vw,19px);box-shadow:0 2px 6px #16323c33;pointer-events:none} /* いま何県（ROADMAP 20） */
+.drive-pref[hidden]{display:none}
+.drive-pref svg{height:30px;width:auto;flex:none;fill:currentColor;fill-rule:evenodd}
+.drive-pref b{white-space:nowrap}
+.drive-pref i{display:none;font-style:normal;font-size:11px;line-height:1.4;background:#e6493a;color:#fff;border-radius:6px;padding:0 5px}
+.drive-pref.new i{display:inline}
+.drive-pref.pop{animation:pref-pop .6s ease-out}
+@keyframes pref-pop{0%{transform:scale(.6);opacity:.3}60%{transform:scale(1.12)}100%{transform:none}}
 .drive-console{display:grid;grid-template-columns:minmax(130px,180px) minmax(0,1fr) minmax(190px,250px);gap:10px}
 .drive-meter{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:16px;background:#121719;color:var(--amber);padding:10px}
 .drive-meter b{font-family:var(--num);font-size:clamp(40px,5.5vw,58px);line-height:1;font-variant-numeric:tabular-nums}
@@ -637,6 +645,8 @@ body.game::after{content:"";flex:0 0 14px;border-top:3px solid #fff;background:#
 .drive-arrive h2{margin:0;font-size:clamp(26px,3.6vw,36px);letter-spacing:.08em}
 .drive-arrive h2 rt{font-size:.36em;letter-spacing:.14em;color:#5f7670}
 .drive-arrive p{margin:0 0 6px!important;font-size:18px!important;font-weight:900;color:var(--go-deep)}
+.drive-pick-head{position:sticky;top:-16px;z-index:2;display:flex;align-items:center;gap:10px;margin-top:-6px;padding:10px 0 8px;background:var(--card,#fffef8)}.drive-pick-head .drive-ask{flex:1}
+#drive-back{flex:none;min-height:44px;padding:6px 16px;border-radius:999px;background:#f1ecdf;color:var(--ink,#193d47);font-size:16px;font-weight:900;white-space:nowrap;box-shadow:0 3px 0 #ddd4bf}
 .drive-ask{margin:4px 0 0!important;text-align:center;font-size:clamp(20px,2.6vw,24px)!important;font-weight:900}
 .drive-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
 .drive-picks{display:grid;gap:10px}
@@ -660,7 +670,7 @@ body.game::after{content:"";flex:0 0 14px;border-top:3px solid #fff;background:#
 .drive-train:disabled{opacity:1}
 @media(max-width:820px){.drive-console{grid-template-columns:1fr 1fr}.drive-mid{grid-column:1/-1;order:-1}.drive-head{padding:0 0 0;justify-content:flex-start}.drive-sound{position:static;transform:none;margin-left:auto}}
 @media(max-width:460px){.drive-dialog{padding:10px}.drive-lever{grid-template-columns:1fr 24px}.drive-lever .notch{min-height:50px;font-size:17px}}
-@media(prefers-reduced-motion:reduce){.drive-lever .notch.hint{animation:none}.drive-handle i{transition:none}}
+@media(prefers-reduced-motion:reduce){.drive-pref.pop{animation:none}.drive-lever .notch.hint{animation:none}.drive-handle i{transition:none}}
 
 /* Phones (portrait): the route and choices on one screen, the problem and keypad on their own full screen (body.quiz). iPads stay as above. */
 .quiz-start,.quiz-bar,.rotate-note{display:none}
@@ -727,6 +737,7 @@ body.game::after{content:"";flex:0 0 14px;border-top:3px solid #fff;background:#
  .drive-stage{flex:1;min-height:110px}
  .drive-stage canvas{position:absolute;inset:0;height:100%}
  .drive-led{left:6px;top:6px;padding:4px 8px;font-size:13px;gap:6px}
+ .drive-pref{left:6px;top:44px;padding:3px 8px 3px 5px;font-size:14px;gap:4px;border-width:2px}.drive-pref svg{height:24px}
  .drive-battery{right:6px;top:6px;padding:3px 7px;font-size:11px}
  .drive-battery p{font-size:10px}
  .drive-console{flex:none;gap:6px}
@@ -746,6 +757,7 @@ body.game::after{content:"";flex:0 0 14px;border-top:3px solid #fff;background:#
  .drive-lever .notch{min-height:50px;padding:0 10px;font-size:17px}
  .drive-arrive{flex:none;padding:10px}
  #drive-choose{flex:1;min-height:0;overflow:auto}
+ .drive-pick-head{top:0;margin-top:0;padding-top:4px}
 }
 /* Dialog close: a pill that stays on one line (「とじる」 used to break into two lines on phones). */
 .dialog-heading>.dialog-close{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 16px;border-radius:999px;background:#f1ecdf;color:var(--ink,#193d47);white-space:nowrap;font-size:15px;box-shadow:0 3px 0 #ddd4bf}
@@ -799,7 +811,9 @@ body.game::after{content:"";flex:0 0 14px;border-top:3px solid #fff;background:#
 .stamp-express.locked .stamp-express-head b{color:#9a927c}
 .stamp-express-head small{margin-left:auto;white-space:nowrap;font-family:var(--num);font-size:15px;font-weight:700;color:#5e7074}
 .stamp-express-head span{margin-left:auto;font-size:22px}
+.stamp-express.hakobu{border-color:#8c2a48;background:linear-gradient(#fbeef2,#fffafb)}.stamp-express.hakobu .stamp-express-head b{color:#8c2a48}.stamp-express.hakobu .stamp-express-head svg{width:96px}   /* はこぶスタンプ（2026-11-30）：えんじ色の わく */
 .stamp-empty.gold{border-color:#dcc27a;color:#b39a52}
+.stamp-empty.long{font-size:12px;letter-spacing:-.02em}   /* 長い 駅名（広島貨物ターミナル など）が まるから はみ出ない（2026-11-30） */
 .stamp-express.locked .stamp-empty.gold{border-color:#d8d1bd;color:#c4bca5;font-size:26px}
 .stamp-leaf-bar{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;align-items:center;gap:6px;margin:0 0 4px;padding:8px 6px;border-radius:16px;background:var(--line);color:#fff}
 .game .stamp-leaf-bar>button{min-height:56px;padding:0;border:0;border-radius:12px;background:#ffffff33;color:#fff;font-size:22px;box-shadow:none}
@@ -976,6 +990,7 @@ body.game::after{content:"";flex:0 0 14px;border-top:3px solid #fff;background:#
 #parents .parent-part.reset-section>summary{color:#8a3a22}
 #parents .parent-sources{display:inline-block;margin:10px 4px 0;font-size:13px}
 /* Very narrow phones: the buttons go under the title rather than off the edge. */
+@media(max-width:400px){#stampbook .dialog-heading{gap:6px}#stampbook .dialog-heading h2{font-size:16.5px}#stampbook .collection-got{font-size:13px;padding:2px 8px}}
 @media(max-width:360px){#collection .dialog-heading,#stampbook .dialog-heading{flex-wrap:wrap;justify-content:flex-end}}
 /* さくらんぼ (ROADMAP 15): the cherry hangs under the number added; the ball to fill now is lit, and the answer box waits dimmed until the last step. */
 .exercise.cherry .equation{align-items:flex-start}
@@ -1122,3 +1137,39 @@ body.game::after{content:"";flex:0 0 14px;border-top:3px solid #fff;background:#
  .game:not(.quiz) .directions .direction-mini.hint::after{content:"★";order:3;position:static;flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--amber);color:#3a2600;font-size:12px;box-shadow:none}
  .game:not(.quiz) #use-credit{flex:none;margin:8px 0 0}
 }
+/* 特産品カード（ROADMAP 20）：おもて＝特産品の写真・品目・県の色の帯、うら＝運転してきた電車・線路・県の形・もらった日。タップで めくる */
+.collection-tabs{display:flex;gap:8px;margin:8px 0 14px}.collection-tabs button{flex:1;min-height:48px;border:2px solid #e3dccb;border-radius:14px;background:#fff;font-size:18px;font-weight:800;color:var(--ink)}.collection-tabs button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:#fff}
+#collection.toku-book .collection-lead,#collection.toku-book .collection-filter{display:none}
+.toku-grid{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}@media(max-width:600px){.toku-grid{grid-template-columns:1fr 1fr;gap:10px}.collection-tabs button{font-size:16px;padding:4px}}
+.toku{display:flex;width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;perspective:900px;text-align:center;cursor:pointer}
+.toku-in{flex:1;display:grid;transition:transform .6s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}.toku.flipped .toku-in{transform:rotateY(180deg)}
+.toku-face{grid-area:1/1;display:flex;flex-direction:column;background:#fff;border:2px solid #d9dcd6;border-radius:12px;overflow:hidden;box-shadow:0 3px 0 #0002;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.toku-photo{display:flex;align-items:center;justify-content:center;aspect-ratio:3/2;background:color-mix(in srgb,var(--k) 18%,#fff) center/cover no-repeat}.toku-photo{overflow:hidden}.toku-photo svg{width:60%;height:70%;max-height:70%}
+.toku-face{container-type:inline-size}.toku-face>b{flex:1;display:flex;align-items:center;justify-content:center;font-size:min(28px,calc(78cqw/var(--n,3)));font-weight:900;letter-spacing:.15em;padding:8px 0 6px;color:var(--ink);white-space:nowrap}
+.toku-band{background:var(--k);color:#fff;font-weight:800;font-size:13px;letter-spacing:.18em;padding:5px 0}
+.toku-back{transform:rotateY(180deg);background:var(--k);border-color:var(--k)}
+.toku-rail{height:8px;background:repeating-linear-gradient(90deg,#9b8774 0 5px,transparent 5px 10px) 0 3px/100% 5px no-repeat,linear-gradient(#7d6a5a,#7d6a5a) 0 0/100% 3px no-repeat}
+.toku-foot{flex:1;display:flex;align-items:center;gap:6px;padding:4px 8px;color:#fff;text-align:left}.toku-foot svg{width:64px;height:54px;flex:none;filter:drop-shadow(0 1px 1px #0004)}.toku-foot span{display:flex;flex-direction:column;line-height:1.15;min-width:0}.toku-foot b{font-size:16px;overflow-wrap:anywhere;line-break:strict}.toku-foot small{font-weight:800;font-size:13px;opacity:.9}
+.toku.locked .toku-face{flex:1}.toku.locked .toku-face>b{color:#b8bdb6}.toku.locked .toku-band{background:#c9cdc8}
+.toku-get{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}.toku-get .toku{width:min(240px,calc(50% - 7px))}.toku-get .toku:only-child{width:min(260px,70vw)}#reward.toku-step .toku-get{margin-bottom:20px}#reward.toku-step #reward-close[hidden]{display:block!important;visibility:hidden}
+@container (max-width:150px){.toku-foot{padding:4px 6px}.toku-foot svg{width:40px;height:40px}.toku-foot b{font-size:15px}}
+#reward.toku-step .toku-get{animation:card-pop .7s cubic-bezier(.18,.9,.32,1.3) both}
+@media(prefers-reduced-motion:reduce){.toku-in{transition:none}#reward.toku-step .toku-get{animation:none}}
+
+/* はじまりの案内（ROADMAP 20、2026-12-26 見本4）。--u は iPhone SE の 1px（画面が大きいほど全体が大きくなる） */
+#hello{--u:min(calc(100vw/375),calc(100dvh/620));position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;overflow:hidden;background:linear-gradient(#9fd0e1 0 calc(424*var(--u)),#b9cf9a calc(424*var(--u)));text-align:center}
+.hello-board{width:min(calc(339*var(--u)),calc(100vw - 36px));margin:calc(26*var(--u)) auto 0;padding:calc(12*var(--u));background:#141a1c;border:calc(4*var(--u)) solid #3a4448;border-radius:calc(12*var(--u));color:#ffb43a;font-size:calc(25*var(--u));font-weight:900;line-height:1.45}.hello-board b{display:block;color:#ff6a52}
+.hello-rail{position:absolute;left:0;right:0;top:calc(436*var(--u));height:calc(8*var(--u));background:repeating-linear-gradient(90deg,#6d6257 0 calc(14*var(--u)),#8b7d6f calc(14*var(--u)) calc(20*var(--u)));animation:hello-rail 2.8s cubic-bezier(.15,.6,.3,1) both}
+@keyframes hello-rail{from{background-position-x:calc(-400*var(--u))}}
+.hello-train{position:absolute;left:50%;top:calc(215*var(--u));margin-left:calc(-368*var(--u));display:flex;align-items:flex-end;gap:calc(10*var(--u));animation:hello-run 2.8s cubic-bezier(.15,.6,.3,1) both}
+@keyframes hello-run{from{transform:translateX(calc(50vw + 380*var(--u)))}}
+.hello-car,.hello-loco{position:relative;flex:none;width:calc(152*var(--u));padding:calc(12*var(--u)) calc(12*var(--u)) calc(30*var(--u));border-radius:calc(14*var(--u)) calc(14*var(--u)) calc(6*var(--u)) calc(6*var(--u));background:var(--k)}
+.hello-loco{width:calc(120*var(--u));height:calc(150*var(--u));background:#c2453b;border-top-left-radius:calc(46*var(--u))}.hello-loco b{position:absolute;left:calc(16*var(--u));top:calc(26*var(--u));width:calc(48*var(--u));height:calc(40*var(--u));border-radius:calc(20*var(--u)) calc(6*var(--u)) calc(6*var(--u));background:#dff1f6}
+.hello-train i{position:absolute;bottom:calc(-13*var(--u));left:calc(20*var(--u));width:calc(28*var(--u));height:calc(28*var(--u));border-radius:50%;background:#222;border:calc(5*var(--u)) solid #889}.hello-train i:last-child{left:auto;right:calc(20*var(--u))}
+.hello-q,.hello-card .toku-back{height:calc(166*var(--u));border:calc(7*var(--u)) solid #fffef8;border-radius:calc(14*var(--u))}.hello-q{position:relative;align-items:center;justify-content:center;background:color-mix(in srgb,var(--k) 85%,#fff)}.hello-q svg{width:calc(84*var(--u));opacity:.55}.hello .hello-q>b{position:absolute;inset:0;padding:0;font-size:calc(58*var(--u));letter-spacing:0;color:#fff}
+.hello-card{position:relative;z-index:1;perspective:900px;transition:transform .7s cubic-bezier(.2,1.3,.4,1)}.hello-card .toku-in{display:grid}.hello-card.flipped{transform:translateY(calc(-14*var(--u))) rotate(-4deg) scale(1.45)}.hello-card.flipped .toku-in{transform:rotateY(180deg)}
+.hello-card .toku-back{background:#fffef8;border-bottom-width:0}.hello-card .toku-photo{aspect-ratio:auto;height:calc(92*var(--u));border-radius:calc(9*var(--u))}.hello .toku-back>b{padding:0;font-size:calc(22*var(--u))}.hello-card .toku-band{margin:0 calc(-7*var(--u));padding:calc(4*var(--u)) 0;font-size:calc(13*var(--u));letter-spacing:.08em}
+#hello-close{position:absolute;left:50%;bottom:max(calc(28*var(--u)),calc(env(safe-area-inset-bottom) + 12px));width:calc(319*var(--u));transform:translateX(-50%);padding:calc(17*var(--u)) 0;border-radius:calc(18*var(--u));font-size:calc(22*var(--u));font-weight:900}
+/* 県の看板 */
+.hello-sign{position:absolute;left:50%;top:calc(456*var(--u));width:calc(190*var(--u));margin-left:calc(-95*var(--u));padding:calc(8*var(--u)) 0 calc(6*var(--u));background:#fff;border:calc(3*var(--u)) solid #3a4448;border-bottom:calc(12*var(--u)) solid var(--k);border-radius:calc(8*var(--u));color:#16323c;font-size:calc(23*var(--u));line-height:1.2}
+@media(prefers-reduced-motion:reduce){.hello-train,.hello-rail{animation:none}.hello-card{transition:none}}

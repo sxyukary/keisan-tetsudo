@@ -46,7 +46,7 @@ const TRAINS=[
  {id:'821',name:'821けい',reading:'あたらしい ふつう でんしゃ',kind:'ふつう',cars:3,front:'flat',body:'#eceeef',roof:'#9a9ea1',win:'#1d2329',doors:3,doorColor:'#d4262d',face:'#1b1d20',panto:[1],motor:'vvvf',vmax:120},
  {id:'ef510-300',name:'レッドサンダー',reading:'EF510がた 300ばんだい',kind:'かもつ',cars:5,loco:true,front:'flat',body:'#c3c7ca',skirt:'#20305e',skirtFrom:.78,stripe:{t:.76,h:.025,c:'#d4262d'},roof:'#8e9499',win:'#1f272c',louver:'#7d858b',mark:'thunder',panto:[0],motor:'loco',vmax:110},
  {id:'883',name:'ソニック',reading:'883けい',kind:'とっきゅう',cars:3,front:'round',body:'#2a40a8',roof:'#1f3184',win:'#141b2c',doors:1,doorsAtEnds:true,doorColor:'#2a40a8',panto:[1],motor:'vvvf',vmax:130},
- {id:'811',name:'811けい',reading:'あおい おびの ふつう でんしゃ',kind:'ふつう',cars:3,front:'flat',body:'#c9ced1',roof:'#9aa1a5',win:'#22292d',stripe:{t:.55,h:.13,c:'#1f4fc0'},doors:3,doorColor:'#bfc4c7',cab:'#eef0f0',panto:[1],motor:'vvvf',vmax:120}, // 811系（2026-12-21）：銀の 車体の 窓の 下に 青い 帯（ドアで 切れて 青い 四角に 見える）、白い 前の 顔に 黒い 窓。ドアは 片側 3つ。カード（二日市）だけで 運転画面に いなかったのを、さっくんの「車両が 出てこない」で 足した
+ {id:'811',name:'811けい',reading:'あおい おびの ふつう でんしゃ',kind:'ふつう',cars:3,front:'flat',body:'#c9ced1',roof:'#9aa1a5',win:'#22292d',stripe:{t:.55,h:.13,c:'#1f4fc0'},doors:3,doorColor:'#bfc4c7',cab:'#eef0f0',panto:[1],motor:'vvvf',vmax:120}, // 811系（2026-12-21）：銀の 車体の 窓の 下に 青い 帯（ドアで 切れて 青い 四角に 見える）、白い 前の 顔に 黒い 窓。ドアは 片側 3つ。カード（二日市）だけで 運転画面に いなかったのを、子どもの「車両が 出てこない」で 足した
  {id:'817',name:'817けい',reading:'ながさきほんせんの でんしゃ',kind:'ふつう',cars:3,front:'flat',body:'#dadee0',roof:'#a3a9ad',win:'#22292d',bigWin:true,doors:2,doorColor:'#cfd3d5',face:'#1b1d20',panto:[1],motor:'vvvf',vmax:120}, // 817系（2026-12-19）：銀の 車体に 帯なし、まっ黒な 平たい 顔（821系と 同じ 顔の 描き方）。ドアは 片側 2つ、窓は 大きい 四角
  {id:'885',name:'リレーかもめ',reading:'885けい',kind:'とっきゅう',cars:3,front:'thunder',cabLen:2,body:'#f3f4f2',roof:'#dcdfe0',win:'#1d2c4a',winW:.34,winPitch:.44,stripe:{t:.86,h:.02,c:'#24408a'},doors:2,doorBack:3.6,noRearDoor:true,doorsAtEnds:true,doorColor:'#eceeec',panto:[1],motor:'vvvf',vmax:130}, // 885系（2026-12-19、見る回で ゆかりさんの 横からの 写真）：白い 車体に、すその 上の 紺の 細い 線。窓は 青っぽい 小さい 四角が 1つずつ ならぶ。先頭の 車両は 運転台の うしろに 乗務員の ドア、窓 4つ、まんなかに ドア、うしろの はしに ドアは ない（noRearDoor）。ながく 下がる 鼻（683系8000番台の 型が いちばん 近かった）
  {id:'787',name:'リレーかもめ',reading:'787けい',kind:'とっきゅう',cars:3,front:'slant',body:'#4c4f52',roof:'#3e4144',win:'#16191c',winW:.4,winPitch:.6,doors:1,doorsAtEnds:true,doorColor:'#4c4f52',panto:[1],motor:'vvvf',vmax:130}, // 787系（2026-12-19）：全身が 黒っぽい 灰色、帯なし。角ばった ななめの 顔、ライトは 下に 横に ならぶ。窓は 四角で 1つずつ 柱で 分かれる
@@ -536,8 +536,8 @@ function say(text,then){const id=++sayId;if(!soundOn||!('speechSynthesis' in roo
 /* ---------- はしる ---------- */
 const BASE=220,PASS_GAP=45,VMAX=25,ACC=5,BRK=5,STOP_OK=6; // m, m/s, m/s²。停止位置の手前 STOP_OK m 以内で とうちゃく
 /* のぞみ（2026-10-12）・みずほ（九州新幹線、`express`、2026-10-14）・シティライナー（山陽本線、2026-10-31。新幹線でない線では「かいそく シティライナー」と読む）・新快速（JR神戸線、2026-11-13。「しんかいそく」と読む）・らくラクやまと（大和路線、2026-11-14。特急なので「とっきゅう らくラクやまと」と読む）・リレーかもめ（鹿児島本線・長崎本線・佐世保線、2026-12-19。特急。鳥栖・江北で 次の路線へ 乗りついで 走る）：とばす駅 1つにつき PASS_GAP m 長く走り（9駅とばす 名古屋→新横浜で 約30秒）、とちゅうの駅は 短いホームを「つうか」する */
-let END=BASE;const passAt=i=>{const long=trip.seikanAt>=0?SEIKAN_LONG:0;return 43+(END-long-128)*(i+.5)/trip.nozomi.length+(long&&i>=trip.seikanAt?long:0);}; // 青函トンネルの区間だけ SEIKAN_LONG m 長い
-let cur=null,trip=null,phase='closed',s=0,v=0,notch=0,auto=false,doorT=1,doorTarget=1,up=0,bat=75,batWay='',lastJoint=0,lastChuff=0,near=false,tenkiTalk=false,smoke=[],raf=0,lastT=0,timers=[];
+let END=BASE;const passAt=i=>{const long=trip.seikanAt>=0?SEIKAN_LONG:0;return 43+(END-long-128)*(i+.5)/trip.nozomi.length+(long&&i>=trip.seikanAt?long:0);}; // 青函トンネル・関門トンネルの区間だけ SEIKAN_LONG m 長い
+let prefAt=[],prefSay='',prefNow='',prefTalk=false,cur=null,trip=null,phase='closed',s=0,v=0,notch=0,auto=false,doorT=1,doorTarget=1,up=0,bat=75,batWay='',lastJoint=0,lastChuff=0,near=false,tenkiTalk=false,smoke=[],raf=0,lastT=0,timers=[];
 let cv,ctx,W=0,H=0;
 const later=(fn,ms)=>timers.push(setTimeout(fn,ms));
 function resize(){if(!cv)return;const dpr=Math.min(2,root.devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
@@ -561,21 +561,54 @@ function batteryTick(dt){
   if(way===batWay)return;batWay=way;const [from,arrow,text]={wire:['かせん','›››','かせんから じゅうでん ちゅう！'],line:['かせん','›››','かせんの でんきで はしってるよ'],brake:['モーター','›››','ブレーキで じゅうでん ちゅう！'],power:['モーター','‹‹‹','でんちで はしってるよ'],'':['','','でんちの のこり']}[way];
   $('drive-bat-from').textContent=from;$('drive-bat-arrow').textContent=arrow;$('drive-bat-arrow').className='bat-arrow'+(arrow==='‹‹‹'?' out':arrow?' in':'');$('drive-bat-text').textContent=text;$('drive-battery').classList.toggle('charging',['wire','brake','line'].includes(way));
 }
+/* いま何県（ROADMAP 20、2026-12-07 ゆかりさん：景色の左上に いまの県の札〔C〕、県境では「ここから ◯◯けん」の看板が流れる〔A〕）。
+   県と県境は prefs.js（tools/make_map.py が地球地図日本から作る）。区間の a→b の とちゅうの割合を、その区間を走る長さに あてはめる（駅のホームには かからないように）。
+   初めての県（app.js が これまでに行った県を seenPrefs で わたす）は NEW。読み上げは、ほかの放送が 終わってから */
+const PREF_INK=['#2f7fb8','#c8651f','#2e8b57','#b03a6f','#7656b3','#9a7414','#1f8585','#c2453b'],PREF_SHIFT={14:0,15:3,18:4,19:2},prefInk=code=>PREF_INK[PREF_SHIFT[Number(code)]??Number(code)%PREF_INK.length],prefPath={};
+const prefShape=code=>prefPath[code]||(prefPath[code]=new Path2D(root.RailPrefs.prefs[code].shape));
+function prefBorders(path){
+  const PR=root.RailPrefs,R=root.RailRoutes;if(!PR||!R)return [];const P=[0,...(trip.nozomi||[]).map((_,i)=>passAt(i)),END],out=[];
+  for(let k=0;k<path.length-1;k++){
+    const a=path[k].id,b=path[k+1].id,same=x=>(x.a===a&&x.b===b)||(x.a===b&&x.b===a),e=R.edges.find(x=>x.line===trip.line.id&&same(x))||R.edges.find(same),bs=e&&PR.borders[e.id];
+    const list=bs?(e.a===a?bs:bs.map(([t,f,to])=>[1-t,to,f]).reverse()):PR.stations[a]&&PR.stations[b]&&PR.stations[a]!==PR.stations[b]?[[.5,PR.stations[a],PR.stations[b]]]:[];
+    let lo=P[k]+(k?20:30),hi=P[k+1]-(k+1===P.length-1?80:30);if(hi<lo)lo=hi=(P[k]+P[k+1])/2;
+    for(const [t,,to] of list)out.push({at:lo+t*(hi-lo),to,done:false});
+  }
+  return out;
+}
+function setPref(code,pop){
+  const el=$('drive-pref'),p=code&&root.RailPrefs?.prefs[code];el.hidden=!p;prefNow=code||'';if(!p)return;
+  const fresh=!!trip.seenPrefs&&!trip.seenPrefs.has(code),svg=el.querySelector('svg');
+  el.style.setProperty('--pc',prefInk(code));el.classList.toggle('new',fresh);el.querySelector('b').textContent=p.reading;
+  svg.setAttribute('viewBox',`-3 -3 ${p.w+6} ${p.h+6}`);svg.style.aspectRatio=`${p.w+6}/${p.h+6}`;svg.querySelector('path').setAttribute('d',p.shape);
+  el.classList.remove('pop');if(pop){void el.offsetWidth;el.classList.add('pop');}
+}
+function crossPref(x){x.done=true;const fresh=!!trip.seenPrefs&&!trip.seenPrefs.has(x.to);setPref(x.to,true);trip.seenPrefs?.add(x.to);const r=root.RailPrefs.prefs[x.to].reading;prefSay=`ここから、${r}！${fresh?' はじめての けんだね！':''}`;}
+function prefSign(c,x,code,hC,yRail){
+  const bw=Math.min(hC*2.9,W*.44),bh=hC*.95,by=yRail-hC*2.45;if(x+bw<-20||x-bw>W+20)return;
+  const p=root.RailPrefs.prefs[code],font='-apple-system,"Hiragino Sans",sans-serif';
+  c.fillStyle='#6d6d6d';c.fillRect(x-bw*.3,by+bh,4,yRail-by-bh);c.fillRect(x+bw*.3-4,by+bh,4,yRail-by-bh);
+  c.fillStyle='#1f6fb0';const box=(a,b,w,hh,r)=>{c.beginPath();if(c.roundRect)c.roundRect(a,b,w,hh,r);else c.rect(a,b,w,hh);};box(x-bw/2,by,bw,bh,6);c.fill();c.strokeStyle='#fff';c.lineWidth=Math.max(2,hC*.05);box(x-bw/2+4,by+4,bw-8,bh-8,4);c.stroke(); // 古い Safari には roundRect がない
+  c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';c.font=`800 ${bh*.2}px ${font}`;c.fillText('ここから',x,by+bh*.28);
+  const sh=bh*.42,sw=sh*p.w/Math.max(1,p.h),gap=bh*.08;c.font=`900 ${bh*.3}px ${font}`;let tw=c.measureText(p.reading).width;const room=bw*.86-sw-gap;if(tw>room){c.font=`900 ${bh*.3*room/tw}px ${font}`;tw=room;}
+  const x0=x-(sw+gap+tw)/2,ym=by+bh*.66;c.save();c.translate(x0,ym-sh/2);c.scale(sh/p.h,sh/p.h);c.fill(prefShape(code),'evenodd');c.restore();
+  c.textAlign='left';c.fillText(p.reading,x0+sw+gap,ym);
+}
 function resetRun(){
   timers.forEach(clearTimeout);timers=[];
   up=chargeAt()===0&&cur.battery?1:0;bat=chargeAt()===0?90:75;batWay=null;$('drive-battery').hidden=!cur.battery;
-  phase='ready';s=0;v=0;notch=0;auto=false;doorT=1;doorTarget=1;lastJoint=0;lastChuff=0;near=false;tenkiTalk=false;smoke=[];
+  phase='ready';s=0;v=0;notch=0;auto=false;doorT=1;doorTarget=1;lastJoint=0;lastChuff=0;near=false;tenkiTalk=false;smoke=[];prefAt.forEach(x=>x.done=false);prefSay='';prefTalk=false;trip.seenPrefs=trip.seenFirst&&new Set(trip.seenFirst);setPref(root.RailPrefs?.stations[trip.from.id],false);
   $('drive-console').hidden=false;$('drive-arrive').hidden=true;$('drive-door').hidden=false;$('drive-door').disabled=false;$('drive-change').hidden=false;$('drive-skip').hidden=false;
-  notchUI(false);setMsg('ドアを しめて しゅっぱつ しよう！');$('drive-led').textContent=`${trip.nozomi?trip.line.express+' ':''}${trip.to.reading} ゆき`;$('drive-kind').textContent=trip.nozomi&&!trip.line.track?(trip.line.express==='新快速'?'しんかいそく':['らくラクやまと','リレーかもめ'].includes(trip.line.express)?'とっきゅう':'かいそく'):cur.kind;
+  notchUI(false);setMsg('ドアを しめて しゅっぱつ しよう！');$('drive-led').textContent=`${trip.nozomi&&!trip.line.freight?trip.line.express+' ':''}${trip.to.reading} ゆき`;$('drive-kind').textContent=trip.nozomi&&!trip.line.track&&!trip.line.freight?(trip.line.express==='新快速'?'しんかいそく':['らくラクやまと','リレーかもめ'].includes(trip.line.express)?'とっきゅう':'かいそく'):cur.kind;
   document.querySelector('#drive .n-brake').classList.remove('hint');
 }
 function start(id){
   cur=rideable(byId[id])?byId[id]:byId[trip.line.freight?'ef210':STARTERS[track()]||STARTER];showScreen('run');resize();resetRun();makeMotor(cur);rainStart();
-  say(trip.nozomi?`この でんしゃは、${trip.line.track?trip.line.express+'ごう':trip.line.express==='新快速'?'しんかいそく':['らくラクやまと','リレーかもめ'].includes(trip.line.express)?'とっきゅう '+trip.line.express:'かいそく '+trip.line.express}、${spoken(trip.to)} ゆき です。${trip.nozomi.length?'とちゅうの えきには とまりません。':''}`:`この でんしゃは、${spoken(trip.to)} ゆき です。`); // のぞみは 本物どおり「のぞみ号」と 区切る（「のぞみ こくら」が 駅名に 聞こえないように。2026-10-12 ゆかりさん）
+  say(trip.nozomi&&trip.line.freight?`この かもつれっしゃは、${spoken(trip.to)} ゆき です。${trip.nozomi.length?'とちゅうの えきには とまりません。':''}`:trip.nozomi?`この でんしゃは、${trip.line.track?trip.line.express+'ごう':trip.line.express==='新快速'?'しんかいそく':['らくラクやまと','リレーかもめ'].includes(trip.line.express)?'とっきゅう '+trip.line.express:'かいそく '+trip.line.express}、${spoken(trip.to)} ゆき です。${trip.nozomi.length?'とちゅうの えきには とまりません。':''}`:`この でんしゃは、${spoken(trip.to)} ゆき です。`); // のぞみは 本物どおり「のぞみ号」と 区切る（「のぞみ こくら」が 駅名に 聞こえないように。2026-10-12 ゆかりさん）
   if(!raf){lastT=performance.now();raf=requestAnimationFrame(tick);}
 }
 function arrive(kind){
-  phase='arrived';notch=0;notchUI(false);doorTarget=1;$('drive-skip').hidden=true;$('drive-change').hidden=true;
+  phase='arrived';notch=0;notchUI(false);doorTarget=1;prefAt.forEach(x=>x.done=true);prefSay='';prefTalk=false;const pa=root.RailPrefs?.stations[trip.to.id];if(pa&&pa!==prefNow)setPref(pa,false);$('drive-skip').hidden=true;$('drive-change').hidden=true;
   document.querySelector('#drive .n-brake').classList.remove('hint');
   const r=trip.to.reading,quick=kind==='skip';$('drive-led').textContent=r;
   later(()=>{chime();say(`${spoken(trip.to)}、${spoken(trip.to)}。`);},quick?50:500);
@@ -609,8 +642,10 @@ function tick(now){
     if(cur.steam&&v>.5&&s-lastChuff>=2.2){lastChuff=s;hiss(.16,notch===1?.5:.18,0,1100,420);if(notch===1)smoke.push({x:s-2.9,y:0,r:H*.025,g:H*.07,life:1,dark:true});} // シュッシュッと 黒い けむり
     const r=END-s,hintBrake=!auto&&notch!==-1&&v>3&&need>=r-40;
     document.querySelector('#drive .n-brake').classList.toggle('hint',hintBrake);
-    if(trip.nozomi&&!near){const i=trip.nozomi.findIndex((st,k)=>Math.abs(s-passAt(k))<30),led=i<0?`${trip.line.express} ${trip.to.reading} ゆき`:`${trip.nozomi[i].reading} つうか`;if($('drive-led').textContent!==led)$('drive-led').textContent=led;}
-    if(!near&&r<110){near=true;$('drive-led').textContent=`まもなく ${trip.to.reading}`;const m=()=>say(`まもなく、${spoken(trip.to)} です。`);if(tenkiTalk)tenkiTalk=m;else m();} // 天気の放送の とちゅうなら、終わってから
+    if(trip.nozomi&&!near){const i=trip.nozomi.findIndex((st,k)=>Math.abs(s-passAt(k))<30),led=i<0?`${trip.line.freight?'':trip.line.express+' '}${trip.to.reading} ゆき`:`${trip.nozomi[i].reading} つうか`;if($('drive-led').textContent!==led)$('drive-led').textContent=led;}
+    for(const x of prefAt)if(!x.done&&s>=x.at)crossPref(x);
+    if(prefSay&&!near&&!tenkiTalk&&!('speechSynthesis' in root&&speechSynthesis.speaking)){prefTalk=true;say(prefSay,()=>{const f=prefTalk;prefTalk=false;if(typeof f==='function')f();});prefSay='';} // 県境の読み上げは、ほかの放送が 終わってから。「まもなく」は 県の読み上げが 終わってから（短い区間で 県境の すぐあとに 切れた）
+    if(!near&&r<110){near=true;prefSay='';$('drive-led').textContent=`まもなく ${trip.to.reading}`;const m=()=>say(`まもなく、${spoken(trip.to)} です。`);if(tenkiTalk)tenkiTalk=m;else if(prefTalk)prefTalk=m;else m();} // 天気の放送の とちゅうなら、終わってから
     if(auto)setMsg('じどうブレーキが はたらいているよ');
     else if(hintBrake)setMsg('そろそろ ブレーキ！');
     else if(notch===1)setMsg(v>=VMAX-.3?'さいこう そくど！':'かそく ちゅう');
@@ -666,6 +701,7 @@ function draw(){
   c.fillStyle='#8c9296';c.fillRect(0,yRail-1,W,3);
   if(trip.scene==='bridge')bridgeDeck(c,wx,hC,yRail);
   if(trip.line.track)shinkansen(c,wx,hC,yRail,trip.scene);else if(trip.scene==='kanmon')tunnelMouths(c,wx,hC,yRail,'かんもん トンネル');
+  for(const x of prefAt)prefSign(c,frontX-(x.at-s)*sc*.3,x.to,hC,yRail); // 看板は遠くの景色のように ゆっくり流す（線路と同じ速さだと 1秒ほどで 消えて 読めなかった）。県境で ちょうど 列車の先頭
   c.save();c.translate(frontX,0);c.scale(-1,1);drawTrain(c,cur,yRail,hC,{ang:-s/.43,door:doorT,light:true,wireY:electric?wireY:undefined,chargeY:wireY,up});c.restore();
   for(const p of smoke){c.fillStyle=p.dark?`rgba(55,55,58,${.5*p.life})`:`rgba(${cur.steam?'235,235,235':'90,90,90'},${(cur.steam?.6:.35)*p.life})`;c.beginPath();c.arc(wx(p.x),yRail-hC*1.3-p.y,p.r,0,Math.PI*2);c.fill();}
   platform(c,wx,0,trip.from,trip.to,hC,yRail);platform(c,wx,END,trip.to,trip.next,hC,yRail);(trip.nozomi||[]).forEach((st,i)=>platform(c,wx,passAt(i),st,null,hC,yRail,true));
@@ -690,7 +726,7 @@ function pickTenki(path){
   if(r<.02)return 'niji';if(r<.04)return 'kaminari';if(r<.06)return 'kiri';const u=(r-.06)/.94;return u<.5?'hare':u<.8?'kumori':snowy&&Math.random()<.5?'yuki':'ame';
 }
 let drops=[],flash=0,nextBolt=3,bolt=null,rainNode=null;
-const tunnels=()=>trip.scene==='kanmon'?[[40,END-90]]:!trip.line.track?[]:trip.scene==='seikan'?[seikanAt()]:trip.scene!=='shin'||trip.nozomi?.length?[]:[[70,135]],inTunnel=()=>tunnels().some(([a,b])=>s>=a&&s<=b);
+const tunnels=()=>trip.scene==='kanmon'?[seikanAt()]:!trip.line.track?[]:trip.scene==='seikan'?[seikanAt()]:trip.scene!=='shin'||trip.nozomi?.length?[]:[[70,135]],inTunnel=()=>tunnels().some(([a,b])=>s>=a&&s<=b);
 function weatherTick(dt){
   const tk=trip.tenki,n=Math.round((tk==='yuki'?110:tk==='kaminari'?180:tk==='ame'?140:0)*W/1000),wind=v*H*.004; // 走ると 雨や 雪が うしろへ ながれる
   if(drops.length>n)drops.length=n;while(drops.length<n)drops.push({x:Math.random()*(W+H)-H*.5,y:Math.random()*H,k:Math.random()});
@@ -810,9 +846,10 @@ function platform(c,wx,stop,st,next,hC,yRail,pass=false){
   c.fillStyle='#2b3336';c.fillRect(nx-bw*.35,by+bh,4,top-by-bh);c.fillRect(nx+bw*.35,by+bh,4,top-by-bh);
   c.fillStyle='#fff';c.fillRect(nx-bw/2,by,bw,bh);c.strokeStyle='#9aa4a6';c.lineWidth=1;c.strokeRect(nx-bw/2,by,bw,bh);
   c.fillStyle=trip.line.color;c.fillRect(nx-bw/2,by+bh*.62,bw,bh*.14);
-  c.fillStyle='#193d47';c.textAlign='center';c.textBaseline='alphabetic';c.font=`800 ${Math.min(bh*.36,bw*.9/Math.max(3,st.reading.length))}px ${font}`;c.fillText(st.reading,nx,by+bh*.45);
-  c.font=`700 ${bh*.14}px ${font}`;c.fillText(st.name,nx,by+bh*.58);
-  if(next){c.textAlign='left';c.fillText('← '+next.reading,nx-bw*.47,by+bh*.93);}
+  const fit=(t,w,px,max)=>{c.font=`${w} ${px}px ${font}`;const m=c.measureText(t).width;if(m>max)c.font=`${w} ${px*max/m}px ${font}`;}; // 長い駅名は 看板から はみ出さないよう 小さく
+  c.fillStyle='#193d47';c.textAlign='center';c.textBaseline='alphabetic';fit(st.reading,800,Math.min(bh*.36,bw*.9/Math.max(3,st.reading.length)),bw*.92);c.fillText(st.reading,nx,by+bh*.45);
+  fit(st.name,700,bh*.14,bw*.92);c.fillText(st.name,nx,by+bh*.58);
+  if(next){c.textAlign='left';fit('← '+next.reading,700,bh*.14,bw*.94);c.fillText('← '+next.reading,nx-bw*.47,by+bh*.93);}
 }
 
 /* ---------- 車両をえらぶ ---------- */
@@ -857,18 +894,18 @@ function wire(){
   ['pointerup','pointercancel','lostpointercapture'].forEach(n=>hb.addEventListener(n,hornStop));
   hb.addEventListener('contextmenu',e=>e.preventDefault());
   hb.addEventListener('click',e=>{if(e.detail===0){hornStart();setTimeout(hornStop,700);}});
-  $('drive-skip').onclick=skipRun;$('drive-change').onclick=choose;$('drive-again').onclick=()=>start(cur.id);$('drive-done').onclick=finish;
+  $('drive-skip').onclick=skipRun;$('drive-change').onclick=choose;$('drive-back').onclick=()=>start(cur.id);$('drive-again').onclick=()=>start(cur.id);$('drive-done').onclick=finish;
   $('drive-sound').onclick=toggleSound;
   $('drive').addEventListener('cancel',e=>{e.preventDefault();if(!$('drive-choose').hidden)start(cur.id);else if(phase==='arrived')finish();else skipRun();});
 }
 /* 開通した区間を走る。from→to、next は to の先の駅（駅名標の矢印用）。owned は乗れる車両の id */
 function open(o){
-  wire();loadSfx();$('drive-heading').textContent=o.trial?'おためし うんてん':o.nozomi?`${o.line.express||'のぞみ'}で しゅっぱつ！`:o.ride?'しゅっぱつ！':'かいつう！';const path=[o.from,...(o.nozomi||[]),o.to],scenes=path.slice(1).map((t,i)=>sceneFor(path[i],t,o.line));trip={...o,line:{...o.line,express:o.line.express||'のぞみ'},nozomi:o.nozomi||null,scene:['seikan','bridge','kanmon','fuji','lake'].find(x=>scenes.includes(x))||scenes[0],seikanAt:scenes.indexOf('seikan'),tenki:pickTenki(path)};drops=[];flash=0;bolt=null;nextBolt=3;rainStop();$('drive-canvas').setAttribute('aria-label',`でんしゃが はしる けしき（${TENKI[trip.tenki]}）`);END=BASE+PASS_GAP*(trip.nozomi?.length||0)+(['seikan','bridge','kanmon'].includes(trip.scene)?SEIKAN_LONG:0);$('drive-title').classList.toggle('long',(o.from.name+o.to.name).length>6);$('drive-title').innerHTML=`<ruby>${esc(o.from.name)}<rt>${esc(o.from.reading)}</rt></ruby><i style="background:${o.line.color}"></i><ruby>${esc(o.to.name)}<rt>${esc(o.to.reading)}</rt></ruby>`;
+  wire();loadSfx();$('drive-heading').textContent=o.trial?'おためし うんてん':o.nozomi&&o.line.freight?'コンテナを はこぶよ！':o.nozomi?`${o.line.express||'のぞみ'}で しゅっぱつ！`:o.ride?'しゅっぱつ！':'かいつう！';const path=[o.from,...(o.nozomi||[]),o.to],scenes=path.slice(1).map((t,i)=>sceneFor(path[i],t,o.line));trip={...o,line:{...o.line,express:o.line.express||(o.line.freight?'かもつ':'のぞみ')},nozomi:o.nozomi||null,scene:['seikan','bridge','kanmon','fuji','lake'].find(x=>scenes.includes(x))||scenes[0],seikanAt:scenes.findIndex(x=>x==='seikan'||x==='kanmon'),tenki:pickTenki(path)};drops=[];flash=0;bolt=null;nextBolt=3;rainStop();$('drive-canvas').setAttribute('aria-label',`でんしゃが はしる けしき（${TENKI[trip.tenki]}）`);END=BASE+PASS_GAP*(trip.nozomi?.length||0)+(['seikan','bridge','kanmon'].includes(trip.scene)?SEIKAN_LONG:0);trip.seenFirst=o.seenPrefs||null;prefAt=prefBorders(path);$('drive-title').classList.toggle('long',(o.from.name+o.to.name).length>6);$('drive-title').innerHTML=`<ruby>${esc(o.from.name)}<rt>${esc(o.from.reading)}</rt></ruby><i style="background:${o.line.color}"></i><ruby>${esc(o.to.name)}<rt>${esc(o.to.reading)}</rt></ruby>`;
   $('drive-from').textContent=o.from.reading;$('drive-to').textContent=o.to.reading;$('drive-arrive-title').innerHTML=`<ruby>${esc(o.to.name)}<rt>${esc(o.to.reading)}</rt></ruby> に とうちゃく！`;
   if(!$('drive').open)$('drive').showModal();start(o.train);
 }
 // のりかえ案内：チャイムのあとに読み上げ
 function norikae(text){if(!audio())return;chime();setTimeout(()=>say(text),900);}
 soundUI();
-root.RailDrive={open,pon,norikae,seikai,cardGet,retry,say,toggleSound,soundTest,loadSfx,stationScene,TRAINS,STARTER};
+root.RailDrive={open,pon,norikae,seikai,cardGet,retry,say,toggleSound,soundTest,loadSfx,stationScene,prefInk,TRAINS,STARTER};
 })(globalThis);

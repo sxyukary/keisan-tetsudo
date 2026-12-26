@@ -157,6 +157,7 @@
     "checked": "2026-09-22",
     "station": "呉",
     "name": "etSETOra（エトセトラ）",
+    "reading": "エトセトラ",
     "fact": "呉線を とおって せとうちを たびする かんこうれっしゃ。うみの あおと、なみの しろを まとっているよ。",
     "factSource": "https://www.jr-odekake.net/railroad/kankoutrain/etsetora/"
   },
@@ -227,6 +228,7 @@
     "checked": "2026-09-27",
     "station": "柳井",
     "name": "115系3000番台",
+    "reading": "115けい 3000ばんだい",
     "fact": "山陽本線で かつやくしてきた きいろい でんしゃ。しゃしんは やまぐちエリアの 115けい 3000ばんだいだよ。",
     "factSource": "https://www.westjr.co.jp/press/article/items/160122_00_spring_hiroshima.pdf"
   },
